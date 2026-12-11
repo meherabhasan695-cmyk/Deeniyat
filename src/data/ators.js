@@ -108,6 +108,56 @@ export const atorsData = [
     type: "Premium & Fresh",
     isPremium: false,
     specialityEn: "Inspired by luxurious high-end designer perfumes. Classy and modern."
+  },
+  {
+    id: 12,
+    name: "Lattafa Khamrah",
+    bnName: "লাতাফা খামরাহ",
+    prices: { "3ml": 120, "6ml": 220 },
+    image: "/images/lattafa-khamrah.jpg",
+    type: "Warm & Gourmand",
+    isPremium: true,
+    specialityEn: "A rich, sweet and luxurious fragrance with notes of dates, vanilla and spices."
+  },
+  {
+    id: 13,
+    name: "Dior Sauvage",
+    bnName: "ডিওর সাভাজ",
+    prices: { "3ml": 100, "6ml": 180 },
+    image: "/images/dior-sauvage.jpg",
+    type: "Fresh & Masculine",
+    isPremium: true,
+    specialityEn: "A bold and modern scent with a fresh, spicy and woody character."
+  },
+  {
+    id: 14,
+    name: "Bleu de Chanel",
+    bnName: "ব্লু দে চ্যানেল",
+    prices: { "3ml": 100, "6ml": 180 },
+    image: "/images/bleu-de-chanel.jpg",
+    type: "Elegant & Versatile",
+    isPremium: true,
+    specialityEn: "A sophisticated, fresh and woody fragrance that suits every occasion."
+  },
+  {
+    id: 15,
+    name: "Creed",
+    bnName: "ক্রিড",
+    prices: { "3ml": 110, "6ml": 200 },
+    image: "/images/creed.jpg",
+    type: "Refined & Classy",
+    isPremium: true,
+    specialityEn: "A sophisticated and long-lasting scent with a fresh, elegant and luxurious profile."
+  },
+  {
+    id: 16,
+    name: "Hawas Ice",
+    bnName: "হাওয়াস আইস",
+    prices: { "3ml": 100, "6ml": 180 },
+    image: "/images/hawas-ice.jpg",
+    type: "Fresh & Energetic",
+    isPremium: true,
+    specialityEn: "A cool, refreshing and long-lasting fragrance with a modern, airy and aquatic feel."
   }
 ];
 
@@ -128,6 +178,15 @@ export const comboPackages = [
     price: 350,
     image: "/images/premium-pkg.jpg",
     items: ["Ameer Al Oud", "Ahsas Al-Arabian", "Vampire Blood", "Green Musk / Kasturi", "Cool Water"],
+    gift: "Free Premium Tasbih"
+  },
+  {
+    id: "pkg-4",
+    name: "Elite Package",
+    bnName: "এলিট প্যাকেজ",
+    price: 380,
+    image: "/images/elite-package.jpg",
+    items: ["Lattafa Khamrah", "Dior Sauvage", "Bleu de Chanel", "Creed", "Hawas Ice"],
     gift: "Free Premium Tasbih"
   },
   {

@@ -42,7 +42,7 @@ export default function Shop({ onAddToCart, searchQuery = '' }) {
         {packageResults.length > 0 && (
           <section className="mt-20">
             <SectionHeading eyebrow="Search results" title="Matching Combo Sets" />
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
               {packageResults.map((pkg) => (
                 <PackageCard key={pkg.id} pkg={pkg} onAddToCart={onAddToCart} />
               ))}
