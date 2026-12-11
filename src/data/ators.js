@@ -190,7 +190,7 @@ export const comboPackages = [
     name: "Elite Package",
     bnName: "এলিট প্যাকেজ",
     price: 450,
-    image: "/images/elite-package.jpg",
+    image: "/images/elite-box.jpg",
     items: ["Lattafa Khamrah", "Dior Sauvage", "Bleu de Chanel", "Creed", "Hawas Ice"],
     gift: "Free Premium Tasbih"
   },

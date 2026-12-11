@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Check, Droplets, Gift, ShoppingBag, Star } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, Droplets, Gem, Gift, ShoppingBag, Star } from 'lucide-react';
 import OptionToggle from '../components/ui/OptionToggle';
 import { atorsData, comboPackages, getAtor, priceFor, BOTTLE_OPTIONS, SPRAY_EXTRA } from '../data/ators';
 
@@ -63,11 +63,15 @@ export default function AttarDetail({ onAddToCart }) {
         {/* Photo */}
         <div className="relative rounded-3xl overflow-hidden bg-brand-sage border border-brand-accent/40 shadow-xl aspect-square">
           <img src={ator.image} alt={`${ator.name} attar`} className="w-full h-full object-cover" />
-          {ator.isPremium && (
+          {ator.isElite ? (
+            <span className="absolute top-4 left-4 inline-flex items-center gap-1 bg-brand-deep text-brand-accent-soft border border-brand-accent text-[11px] font-black uppercase tracking-wider px-3 py-1.5 rounded-full shadow">
+              <Gem className="w-3.5 h-3.5" /> Elite
+            </span>
+          ) : ator.isPremium ? (
             <span className="absolute top-4 left-4 inline-flex items-center gap-1 bg-brand-accent text-brand-deep text-[11px] font-black uppercase tracking-wider px-3 py-1.5 rounded-full shadow">
               <Star className="w-3.5 h-3.5 fill-current" /> Premium
             </span>
-          )}
+          ) : null}
         </div>
 
         {/* Details */}
@@ -99,7 +103,7 @@ export default function AttarDetail({ onAddToCart }) {
             </div>
             <div className="bg-white border border-brand-primary/10 rounded-xl px-4 py-3">
               <dt className="text-[10px] uppercase tracking-widest font-bold text-zinc-400">Collection</dt>
-              <dd className="font-semibold text-brand-primary mt-0.5">{ator.isPremium ? 'Premium' : 'Classic'}</dd>
+              <dd className="font-semibold text-brand-primary mt-0.5">{ator.isElite ? 'Elite' : ator.isPremium ? 'Premium' : 'Classic'}</dd>
             </div>
             <div className="bg-white border border-brand-primary/10 rounded-xl px-4 py-3">
               <dt className="text-[10px] uppercase tracking-widest font-bold text-zinc-400">Sizes</dt>

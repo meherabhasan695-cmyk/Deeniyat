@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ShoppingBag, Check, Star } from 'lucide-react';
+import { ShoppingBag, Check, Star, Gem } from 'lucide-react';
 import OptionToggle from '../ui/OptionToggle';
 import { BOTTLE_OPTIONS, priceFor } from '../../data/ators';
 
@@ -40,11 +40,15 @@ export default function ProductCard({ ator, onAddToCart }) {
           loading="lazy"
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
         />
-        {ator.isPremium && (
+        {ator.isElite ? (
+          <span className="absolute top-3 left-3 inline-flex items-center gap-1 bg-brand-deep text-brand-accent-soft border border-brand-accent text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full shadow">
+            <Gem className="w-3 h-3" /> Elite
+          </span>
+        ) : ator.isPremium ? (
           <span className="absolute top-3 left-3 inline-flex items-center gap-1 bg-brand-accent text-brand-deep text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full shadow">
             <Star className="w-3 h-3 fill-current" /> Premium
           </span>
-        )}
+        ) : null}
         {ator.type && (
           <span className="absolute bottom-3 left-3 bg-brand-deep/80 backdrop-blur text-white text-[10px] font-semibold tracking-wide px-2.5 py-1 rounded-full">
             {ator.type}
