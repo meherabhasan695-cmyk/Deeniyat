@@ -117,6 +117,7 @@ export const atorsData = [
     image: "/images/lattafa-khamrah.jpg",
     type: "Warm & Gourmand",
     isPremium: true,
+    isElite: true,
     specialityEn: "A rich, sweet and luxurious fragrance with notes of dates, vanilla and spices."
   },
   {
@@ -127,6 +128,7 @@ export const atorsData = [
     image: "/images/dior-sauvage.jpg",
     type: "Fresh & Masculine",
     isPremium: true,
+    isElite: true,
     specialityEn: "A bold and modern scent with a fresh, spicy and woody character."
   },
   {
@@ -137,6 +139,7 @@ export const atorsData = [
     image: "/images/bleu-de-chanel.jpg",
     type: "Elegant & Versatile",
     isPremium: true,
+    isElite: true,
     specialityEn: "A sophisticated, fresh and woody fragrance that suits every occasion."
   },
   {
@@ -147,6 +150,7 @@ export const atorsData = [
     image: "/images/creed.jpg",
     type: "Refined & Classy",
     isPremium: true,
+    isElite: true,
     specialityEn: "A sophisticated and long-lasting scent with a fresh, elegant and luxurious profile."
   },
   {
@@ -157,6 +161,7 @@ export const atorsData = [
     image: "/images/hawas-ice.jpg",
     type: "Fresh & Energetic",
     isPremium: true,
+    isElite: true,
     specialityEn: "A cool, refreshing and long-lasting fragrance with a modern, airy and aquatic feel."
   }
 ];
@@ -184,7 +189,7 @@ export const comboPackages = [
     id: "pkg-4",
     name: "Elite Package",
     bnName: "এলিট প্যাকেজ",
-    price: 380,
+    price: 450,
     image: "/images/elite-package.jpg",
     items: ["Lattafa Khamrah", "Dior Sauvage", "Bleu de Chanel", "Creed", "Hawas Ice"],
     gift: "Free Premium Tasbih"

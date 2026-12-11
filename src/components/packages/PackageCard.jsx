@@ -1,13 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
-import { ShoppingBag, Gift, Check, Star } from 'lucide-react';
-import { atorsData } from '../../data/ators';
+import { ShoppingBag, Gift, Check, Star, Gem } from 'lucide-react';
+import { atorsData, comboPackages } from '../../data/ators';
 
 const REGULAR_TIER_PRICE = 330;
 const PREMIUM_TIER_PRICE = 350;
+// Elite tier costs the same as the ready-made Elite Package, so the two never drift apart
+const ELITE_TIER_PRICE = comboPackages.find((p) => p.id === 'pkg-4')?.price ?? 450;
+const ELITE_MIN = 3;
 const SLOTS = 5;
 
 // Custom-package choices come straight from the shop data, so they never drift out of sync.
 const premiumNames = atorsData.filter((a) => a.isPremium).map((a) => a.name);
+const eliteNames = atorsData.filter((a) => a.isElite).map((a) => a.name);
 
 export default function PackageCard({ pkg, onAddToCart }) {
   const [customPicks, setCustomPicks] = useState(() =>
@@ -22,21 +26,33 @@ export default function PackageCard({ pkg, onAddToCart }) {
     setCustomPicks((prev) => prev.map((name, i) => (i === index ? value : name)));
   };
 
-  // 4 or 5 premium attars in a custom set unlocks the premium price
+  // 3 or more Elite attars makes the custom set an Elite set (Elite Package price).
+  // Otherwise 4 or 5 premium attars (Elite ones count as premium too) unlocks the premium price.
+  const eliteCount = customPicks.filter((name) => eliteNames.includes(name)).length;
   const premiumCount = customPicks.filter((name) => premiumNames.includes(name)).length;
-  const isPremiumTier = Boolean(pkg.isCustom) && premiumCount > 3;
-  const price = pkg.isCustom ? (isPremiumTier ? PREMIUM_TIER_PRICE : REGULAR_TIER_PRICE) : pkg.price;
+  const isEliteTier = Boolean(pkg.isCustom) && eliteCount >= ELITE_MIN;
+  const isPremiumTier = Boolean(pkg.isCustom) && !isEliteTier && premiumCount > 3;
+  const tier = isEliteTier ? 'Elite' : isPremiumTier ? 'Premium' : null;
+  const price = pkg.isCustom
+    ? isEliteTier
+      ? ELITE_TIER_PRICE
+      : isPremiumTier
+        ? PREMIUM_TIER_PRICE
+        : REGULAR_TIER_PRICE
+    : pkg.price;
+  // An Elite custom set gets the same gift as the ready-made Elite Package
+  const gift = isEliteTier ? 'Free Premium Tasbih' : pkg.gift;
 
   const handleAddClick = () => {
     const contents = pkg.isCustom ? customPicks : pkg.items;
     const details = pkg.isCustom
-      ? `Custom set: ${customPicks.join(', ')}`
+      ? `Custom set: ${customPicks.join(', ')}${isEliteTier ? ' + Free Premium Tasbih' : ''}`
       : `${pkg.items.join(', ')}`;
 
     onAddToCart?.({
       // Custom sets with different picks must be separate cart lines
       id: pkg.isCustom ? `${pkg.id}-${customPicks.join('|')}` : pkg.id,
-      name: pkg.isCustom && isPremiumTier ? 'Customized Package (Premium Tier)' : pkg.name,
+      name: pkg.isCustom && tier ? `Customized Package (${tier} Tier)` : pkg.name,
       finalPrice: price,
       selectedSize: details,
       contents,
@@ -71,10 +87,10 @@ export default function PackageCard({ pkg, onAddToCart }) {
           </span>
         </div>
 
-        {pkg.gift && (
+        {gift && (
           <div className="flex items-center gap-2 bg-brand-sage border border-brand-accent/40 rounded-xl px-3 py-2">
             <Gift className="w-4 h-4 text-brand-primary shrink-0" />
-            <span className="text-xs font-bold text-brand-primary">{pkg.gift}</span>
+            <span className="text-xs font-bold text-brand-primary">{gift}</span>
           </div>
         )}
 
@@ -85,15 +101,23 @@ export default function PackageCard({ pkg, onAddToCart }) {
                 <p className="text-[11px] uppercase tracking-wider font-black text-zinc-500">
                   Choose your {SLOTS} attars
                 </p>
-                {isPremiumTier && (
-                  <span className="text-[10px] bg-brand-accent/20 text-brand-primary font-bold px-2 py-0.5 rounded-full">
-                    Premium tier
+                {tier && (
+                  <span
+                    className={`text-[10px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap shrink-0 ${
+                      isEliteTier ? 'bg-brand-primary text-brand-accent-soft' : 'bg-brand-accent/20 text-brand-primary'
+                    }`}
+                  >
+                    {tier} tier
                   </span>
                 )}
               </div>
               <p className="text-[11px] text-zinc-500 leading-relaxed flex items-start gap-1">
                 <Star className="w-3 h-3 mt-0.5 fill-brand-accent text-brand-accent shrink-0" />
-                Pick more than 3 premium attars (marked ★) to unlock the {PREMIUM_TIER_PRICE} BDT premium price.
+                Pick more than 3 premium attars (marked ★) and the set becomes Premium ({PREMIUM_TIER_PRICE} BDT).
+              </p>
+              <p className="text-[11px] text-zinc-500 leading-relaxed flex items-start gap-1">
+                <Gem className="w-3 h-3 mt-0.5 text-brand-primary shrink-0" />
+                Pick {ELITE_MIN} or more Elite attars (marked ♦) and the set becomes an Elite Package ({ELITE_TIER_PRICE} BDT).
               </p>
               {customPicks.map((pick, i) => (
                 <div key={i} className="flex items-center gap-2">
@@ -106,7 +130,7 @@ export default function PackageCard({ pkg, onAddToCart }) {
                   >
                     {atorsData.map((ator) => (
                       <option key={ator.id} value={ator.name}>
-                        {ator.name} ({ator.bnName}){ator.isPremium ? ' ★' : ''}
+                        {ator.name} ({ator.bnName}){ator.isElite ? ' ♦' : ator.isPremium ? ' ★' : ''}
                       </option>
                     ))}
                   </select>
