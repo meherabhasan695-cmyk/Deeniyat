@@ -1,4 +1,5 @@
-export const atorsData = [
+// Kept in any order here; the exported list below is always A–Z by name.
+const attarList = [
   {
     id: 1,
     name: "Vampire Blood",
@@ -165,6 +166,9 @@ export const atorsData = [
     specialityEn: "A cool, refreshing and long-lasting fragrance with a modern, airy and aquatic feel."
   }
 ];
+
+// Every attar list on the site (shop, home slider, custom-package picker) shows A–Z
+export const atorsData = [...attarList].sort((a, b) => a.name.localeCompare(b.name));
 
 export const comboPackages = [
   {
