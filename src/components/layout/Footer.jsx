@@ -1,10 +1,23 @@
 import { Link } from 'react-router-dom';
 import { Phone } from 'lucide-react';
 
+// Only the first number is on WhatsApp; the second one is for phone calls
 const phones = [
-  { display: '01522123642', intl: '8801522123642' },
-  { display: '01711308962', intl: '8801711308962' },
+  { display: '01522123642', intl: '8801522123642', whatsapp: true },
+  { display: '01711308962', intl: '8801711308962', whatsapp: false },
 ];
+
+const INSTAGRAM_URL = 'https://www.instagram.com/deeniyat_fragrance/';
+
+function InstagramIcon() {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
 
 function WhatsAppIcon() {
   return (
@@ -55,6 +68,15 @@ export default function Footer() {
             >
               <FacebookIcon /> Facebook
             </a>
+            <a
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${ghostButton} ml-2`}
+              aria-label="Visit our Instagram"
+            >
+              <InstagramIcon /> Instagram
+            </a>
           </div>
 
           {/* Explore */}
@@ -88,14 +110,16 @@ export default function Footer() {
                 <div key={p.intl} className="space-y-2">
                   <p className="font-semibold text-white tracking-wide">{p.display}</p>
                   <div className="flex gap-2">
-                    <a
-                      href={`https://wa.me/${p.intl}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={ghostButton}
-                    >
-                      <WhatsAppIcon /> WhatsApp
-                    </a>
+                    {p.whatsapp && (
+                      <a
+                        href={`https://wa.me/${p.intl}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={ghostButton}
+                      >
+                        <WhatsAppIcon /> WhatsApp
+                      </a>
+                    )}
                     <a href={`tel:+${p.intl}`} className={ghostButton}>
                       <Phone className="w-3.5 h-3.5" /> Call
                     </a>

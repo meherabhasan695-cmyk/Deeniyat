@@ -1,0 +1,115 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/attar/1",
+      "destination": "https://www.deeniyatfrag.com/attar/vampire-blood",
+      "permanent": true
+    },
+    {
+      "source": "/attar/2",
+      "destination": "https://www.deeniyatfrag.com/attar/chocolate-musk",
+      "permanent": true
+    },
+    {
+      "source": "/attar/3",
+      "destination": "https://www.deeniyatfrag.com/attar/ahsas-al-arabian",
+      "permanent": true
+    },
+    {
+      "source": "/attar/4",
+      "destination": "https://www.deeniyatfrag.com/attar/green-irani-bakhoor",
+      "permanent": true
+    },
+    {
+      "source": "/attar/5",
+      "destination": "https://www.deeniyatfrag.com/attar/cool-water",
+      "permanent": true
+    },
+    {
+      "source": "/attar/6",
+      "destination": "https://www.deeniyatfrag.com/attar/ameer-al-oud",
+      "permanent": true
+    },
+    {
+      "source": "/attar/7",
+      "destination": "https://www.deeniyatfrag.com/attar/white-oud",
+      "permanent": true
+    },
+    {
+      "source": "/attar/8",
+      "destination": "https://www.deeniyatfrag.com/attar/green-musk",
+      "permanent": true
+    },
+    {
+      "source": "/attar/9",
+      "destination": "https://www.deeniyatfrag.com/attar/salma",
+      "permanent": true
+    },
+    {
+      "source": "/attar/10",
+      "destination": "https://www.deeniyatfrag.com/attar/jannatul-firdaus",
+      "permanent": true
+    },
+    {
+      "source": "/attar/11",
+      "destination": "https://www.deeniyatfrag.com/attar/armani",
+      "permanent": true
+    },
+    {
+      "source": "/attar/12",
+      "destination": "https://www.deeniyatfrag.com/attar/lattafa-khamrah",
+      "permanent": true
+    },
+    {
+      "source": "/attar/13",
+      "destination": "https://www.deeniyatfrag.com/attar/dior-sauvage",
+      "permanent": true
+    },
+    {
+      "source": "/attar/14",
+      "destination": "https://www.deeniyatfrag.com/attar/bleu-de-chanel",
+      "permanent": true
+    },
+    {
+      "source": "/attar/15",
+      "destination": "https://www.deeniyatfrag.com/attar/creed",
+      "permanent": true
+    },
+    {
+      "source": "/attar/16",
+      "destination": "https://www.deeniyatfrag.com/attar/hawas-ice",
+      "permanent": true
+    },
+    {
+      "source": "/packages",
+      "destination": "https://www.deeniyatfrag.com/combos",
+      "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "https://www.deeniyatfrag.com/story",
+      "permanent": true
+    },
+    {
+      "source": "/policy",
+      "destination": "https://www.deeniyatfrag.com/delivery",
+      "permanent": true
+    },
+    {
+      "source": "/shop",
+      "destination": "https://www.deeniyatfrag.com/shop",
+      "permanent": true
+    },
+    {
+      "source": "/checkout",
+      "destination": "https://www.deeniyatfrag.com/checkout",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "destination": "https://www.deeniyatfrag.com/",
+      "permanent": true
+    }
+  ]
+}

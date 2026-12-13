@@ -24,7 +24,7 @@ const PAYMENT_BKASH = 'bKash';
 
 // The shop's WhatsApp (used for the "send order on WhatsApp" button) and bKash receiving number
 const SHOP_WHATSAPP = '8801522123642';
-const BKASH_NUMBER = '01711308962';
+const BKASH_NUMBER = '01711125777';
 
 // Accepts 01XXXXXXXXX, +8801XXXXXXXXX and 8801XXXXXXXXX (operators 013–019)
 const BD_PHONE = /^(?:\+?88)?01[3-9]\d{8}$/;
