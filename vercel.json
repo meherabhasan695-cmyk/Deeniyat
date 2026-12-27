@@ -2,6 +2,16 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
     {
+      "source": "/",
+      "destination": "https://www.deeniyatfrag.com/",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "https://www.deeniyatfrag.com/",
+      "permanent": true
+    },
+    {
       "source": "/attar/1",
       "destination": "https://www.deeniyatfrag.com/attar/vampire-blood",
       "permanent": true
